@@ -1,0 +1,505 @@
+/* Make the app take full window size */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: auto;
+}
+
+.app {
+  min-height: 100vh;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Responsive week view */
+.week-view {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(200px, 1fr));
+  gap: 20px;
+  overflow-x: auto;
+  padding: 10px 5px 20px 5px;
+  align-items: start;
+}
+
+/* When window gets smaller, adjust columns */
+@media (max-width: 1300px) {
+  .week-view {
+    grid-template-columns: repeat(7, minmax(180px, 1fr));
+    gap: 15px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .week-view {
+    grid-template-columns: repeat(7, minmax(160px, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 950px) {
+  .week-view {
+    grid-template-columns: repeat(7, minmax(150px, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 850px) {
+  /* Enable horizontal scroll on small windows */
+  .week-view {
+    grid-template-columns: repeat(7, 200px);
+    overflow-x: auto;
+  }
+}
+
+
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica', sans-serif;
+  background: white;
+  padding: 20px;
+}
+
+/* Main App Container */
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 32px;
+}
+
+/* Header with bunny */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  font-size: 2rem;
+  color: #9b6b9e;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.bunny {
+  font-size: 2rem;
+}
+
+.subtitle {
+  color: #b89bc2;
+  font-size: 0.9rem;
+}
+
+/* Week View - Responsive Grid */
+.week-view {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(200px, 1fr));
+  gap: 20px;
+  overflow-x: auto;
+  padding: 10px 5px 20px 5px;
+  align-items: start;
+}
+
+/* Day Cards - White background, purple titles */
+.day-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 16px;
+  min-width: 180px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid #f0e6f2;
+}
+
+.day-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Day Header - Purple Titles */
+.day-header {
+  text-align: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e8ddf0;
+}
+
+.day-header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #9b6b9e;
+  margin-bottom: 4px;
+}
+
+.date {
+  font-size: 0.7rem;
+  color: #b89bc2;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.edit-day-btn {
+  background: #f5edf8;
+  border: none;
+  font-size: 0.7rem;
+  cursor: pointer;
+  color: #9b6b9e;
+  padding: 4px 12px;
+  border-radius: 20px;
+  transition: all 0.2s;
+  margin-top: 6px;
+}
+
+.edit-day-btn:hover {
+  background: #e8ddf0;
+}
+
+.edit-day-btn.active {
+  background: #9b6b9e;
+  color: white;
+}
+
+/* Tasks List - Scrollable if many tasks */
+.tasks-list {
+  min-height: 150px;
+  max-height: 350px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Custom scrollbar */
+.tasks-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.tasks-list::-webkit-scrollbar-track {
+  background: #f0e6f2;
+  border-radius: 4px;
+}
+
+.tasks-list::-webkit-scrollbar-thumb {
+  background: #cbb2d3;
+  border-radius: 4px;
+}
+
+/* Task Item - Flexible layout that handles icons */
+.task-item-container {
+  background: #fef9f0;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 8px;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+.task-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.task-text-wrapper {
+  flex: 1;
+  min-width: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.task-text {
+  color: #4a4a4a;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  word-break: break-word;
+  white-space: normal;
+  display: block;
+}
+
+.task-done {
+  text-decoration: line-through;
+  color: #b89bc2;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  word-break: break-word;
+  white-space: normal;
+  display: block;
+}
+
+/* Task Actions - Icons that don't squish text */
+.task-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 4px 8px;
+  border-radius: 30px;
+  margin-left: 4px;
+}
+
+.task-actions-below {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(155, 107, 158, 0.2);
+}
+
+.action-btn {
+  background: rgba(155, 107, 158, 0.1);
+  border: none;
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 5px 12px;
+  border-radius: 20px;
+  transition: all 0.2s;
+  color: #9b6b9e;
+  font-weight: 500;
+}
+
+.action-btn:hover {
+  background: rgba(155, 107, 158, 0.2);
+  transform: scale(1.02);
+}
+
+.empty-day {
+  text-align: center;
+  color: #d4c2db;
+  font-size: 0.75rem;
+  padding: 20px 0;
+  font-style: italic;
+}
+
+
+.tasks-list {
+  min-height: 150px;
+  max-height: 350px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Add Task Button */
+.add-task-button-container {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.add-task-btn {
+  width: 100%;
+  padding: 10px;
+  background: #f5edf8;
+  border: 2px dashed #cbb2d3;
+  border-radius: 40px;
+  color: #9b6b9e;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.add-task-btn:hover {
+  background: #e8ddf0;
+  border-color: #9b6b9e;
+}
+
+/* Footer Stats */
+.footer-stats {
+  text-align: center;
+  padding: 20px;
+  color: #cbb2d3;
+  font-size: 0.8rem;
+  border-top: 1px solid #f0e6f2;
+  margin-top: 1rem;
+}
+
+/* Modal Styles (for both Add Task and Edit) */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: white;
+  padding: 28px;
+  border-radius: 28px;
+  width: 340px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h3 {
+  margin-bottom: 20px;
+  color: #9b6b9e;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 2px solid #f0e6f2;
+  border-radius: 20px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.modal-content input:focus {
+  border-color: #9b6b9e;
+}
+
+.modal-content label {
+  display: block;
+  margin-bottom: 8px;
+  color: #9b6b9e;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.modal-content select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 24px;
+  border: 2px solid #f0e6f2;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  background: white;
+  cursor: pointer;
+  outline: none;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 40px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.modal-buttons button:first-child {
+  background: #9b6b9e;
+  color: white;
+}
+
+.modal-buttons button:first-child:hover {
+  background: #8a5a8d;
+}
+
+.modal-buttons button:last-child {
+  background: #f0e6f2;
+  color: #9b6b9e;
+}
+
+.modal-buttons button:last-child:hover {
+  background: #e8ddf0;
+}
+
+/* Responsive - For smaller screens */
+@media (max-width: 1200px) {
+  .week-view {
+    grid-template-columns: repeat(7, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  
+  .task-item-container {
+    padding: 10px;
+  }
+  
+  .task-text, .task-done {
+    font-size: 0.8rem;
+  }
+  
+  .task-actions {
+    gap: 4px;
+    padding: 2px 6px;
+  }
+  
+  .action-btn {
+    font-size: 0.75rem;
+    padding: 2px 4px;
+    min-width: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .week-view {
+    grid-template-columns: repeat(7, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  
+  .day-card {
+    padding: 12px;
+  }
+  
+  .task-item-container {
+    padding: 8px;
+    gap: 6px;
+  }
+  
+  .task-text, .task-done {
+    font-size: 0.75rem;
+  }
+  
+  .task-actions {
+    gap: 4px;
+    padding: 2px 4px;
+  }
+  
+  .action-btn {
+    font-size: 0.7rem;
+    padding: 2px 4px;
+    min-width: 22px;
+  }
+}
