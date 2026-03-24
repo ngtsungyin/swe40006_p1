@@ -1,4 +1,4 @@
-# todolist-app
+# weekly planner app
 
 An Electron application with React and TypeScript
 
